@@ -1,15 +1,16 @@
 import json     # para leer el grafo
-import os       # para comprobar si existen carpetas
-import heapq    # cola de prioridad (la usa la ruta de prueba)
-import tkinter as tk
+import os       # para comprobar si existen carpetas y archivos
+import tkinter as tk                    # librería de ventanas de Python
 from tkinter import ttk, messagebox     # listas desplegables y avisos
 from tkinter import font as tkfont      # tipo de letras
 
-# >>> CAMBIO (integración): trabajamos siempre desde la carpeta de este archivo,
-# así se encuentran el grafo y la carpeta mapas/ aunque se lance desde otra carpeta
+# trabajamos siempre desde la carpeta de este archivo: así se encuentran el
+# grafo y la carpeta mapas/ aunque se lance el programa desde otra carpeta
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-# <<< FIN CAMBIO
 
+# =====================================================================
+# 1. CONFIGURACIÓN DE COLORES Y TAMAÑOS
+# =====================================================================
 COLORES = {1: "#FF8C00", 2: "#00A000", 3: "#E0000F"}  # color de cada línea de metro (naranja, verde, rojo)
 
 # COLORES DE LA INTERFAZ:
@@ -37,7 +38,7 @@ PAD = 16                  # relleno interior de la tarjeta
 INSET = 7                 # hueco entre el borde redondeado y el contenido de cada tarjeta
 RADIO_TARJETA = 18        # radio de las esquinas de las tarjetas flotantes
 
-# CRITERIOS DE OPTIMIZACIÓN:
+# CRITERIOS DE OPTIMIZACIÓN: (nombre que recibe A*, texto del botón)
 CRITERIOS = [("tiempo", "Rápida"),("distancia", "Corta"),("transbordos", "Transbordos"),("accesible", "Accesible")]
 
 # NIVELES DE ZOOM (las veces que se puede reducir el plano original):
@@ -46,19 +47,21 @@ MAPAS_OK = os.path.exists(os.path.join("mapas", "mapa_14.png"))
 if not MAPAS_OK:        # si falta la carpeta "mapas", solo hay un nivel de zoom
     NIVELES = [14]
 
-# CARGAR EL GRAFO:
+# =====================================================================
+# 2. DATOS: se carga el grafo
+# =====================================================================
 with open("grafo_metrorrey.json", "r", encoding="utf-8") as f:
     datos = json.load(f)
 nodos = datos["nodos"]          # id del nodo -> datos de la estación
 aristas = datos["aristas"]      # tramos de vía y transbordos
 
-# nombres de estaciones sin repetir (los transbordos salen dos veces)
+# nombres de estaciones sin repetir (para las listas deplegables)
 estaciones = sorted(set(n["nombre"] for n in nodos.values()))
 
 # posición de cada nodo (sirve para saber la dirección del tren)
 ORDEN = {id_nodo: i for i, id_nodo in enumerate(nodos)}
 
-# minutos de cada transbordo
+# minutos de cada transbordo por estación
 TIEMPO_TRANSBORDO = {nodos[a["origen"]]["nombre"]: a["tiempo"]
                     for a in aristas if a["tipo"] != "normal"}
 
@@ -73,42 +76,14 @@ def buscar_id(nombre): # devuelve el id del nodo con ese nombre
         if n["nombre"] == nombre:
             return id_nodo
 
-# ---------------------------------------------------------------------
-# FUNCIÓN DE PRUEBA, después se cambia por la de A*
-# ---------------------------------------------------------------------
-def calcular_ruta_prueba(origen, destino, criterio="tiempo"):
-    cola = [(0, i, [i]) for i in nodos if nodos[i]["nombre"] == origen]
-    heapq.heapify(cola)
-    visitados = set()
-    while cola:
-        coste, actual, camino = heapq.heappop(cola)     # saca el camino más corto
-        if nodos[actual]["nombre"] == destino:
-            break                                       # hemos llegado
-        if actual in visitados:
-            continue
-        visitados.add(actual)
-        for siguiente, arista in vecinos[actual]:
-            if siguiente not in visitados:
-                heapq.heappush(cola, (coste + arista["tiempo"], siguiente, camino + [siguiente]))
-    else:
-        return None     # no hay ruta
-
-    # suma tiempo, distancia y transbordos del camino
-    tiempo = distancia = transbordos = 0
-    for a, b in zip(camino, camino[1:]):
-        arista = next(ar for s, ar in vecinos[a] if s == b)
-        tiempo += arista["tiempo"]
-        distancia += arista["distancia"]
-        transbordos += arista["tipo"] != "normal"
-    return {"camino_nodos": camino, "tiempo_total": tiempo,
-            "distancia_total": round(distancia, 2), "num_transbordos": transbordos}
-
-# >>> CAMBIO (integración): antes era  calcular_ruta = calcular_ruta_prueba
-# ahora la interfaz usa el A* de astar.py (la función de prueba de arriba ya no se usa)
+# =====================================================================
+# 3. CONEXIÓN CON EL A*
+# =====================================================================
 from astar import calcular_ruta
-# <<< FIN CAMBIO
 
-# LÓGICA DE LA RUTA:
+# =====================================================================
+# 4. LÓGICA DE LA RUTA
+# =====================================================================
 def direccion(a, b):
     """Estación terminal hacia la que va el tren al ir de a a b."""
     linea = nodos[a]["linea"]
@@ -128,7 +103,7 @@ def agrupar_tramos(camino):
     tramos = []
     actual = [camino[0]]        # paradas del tramo que se está montando
     for a, b in zip(camino, camino[1:]):
-        if nodos[a]["nombre"] == nodos[b]["nombre"]:      # cambio de línea
+        if nodos[a]["nombre"] == nodos[b]["nombre"]:      # mismo nombre = cambio de línea
             tramos.append({"tipo": "linea", "linea": nodos[a]["linea"], "nodos": actual})
             tramos.append({"tipo": "transbordo", "estacion": nodos[a]["nombre"], "de": nodos[a]["linea"], "a": nodos[b]["linea"]})
             actual = [b]
@@ -137,8 +112,10 @@ def agrupar_tramos(camino):
     tramos.append({"tipo": "linea", "linea": nodos[actual[-1]]["linea"], "nodos": actual})
     return tramos
 
-#  MAPA:
-vista = {"nivel": 0, "ox": 0.0, "oy": 0.0}      # nivel de zoom y desplazamiento
+# =====================================================================
+# 5. MAPA:
+# =====================================================================
+vista = {"nivel": 0, "ox": 0.0, "oy": 0.0}      # nivel de zoom y cuánto de ha movido el mapa
 imagenes = {}           # imágenes del mapa ya cargadas
 ruta_actual = None      # última ruta calculada (None si no hay)
 abiertos = set()          # tramos del itinerario desplegados
@@ -266,7 +243,7 @@ def crear_leyenda(): # rellena leyenda con líneas, símbolos de la ruta y estac
         if all(m["subterranea"] for m in mismo_nombre):
             texto = n["nombre"]
         else:
-            texto = f"{n['nombre']} (L{n['linea']})"       # p. ej. "Cuauhtémoc (L2)"
+            texto = f"{n['nombre']} (L{n['linea']})"       # "Cuauhtémoc (L2)"
         if texto not in subterraneas:
             subterraneas.append(texto)
     tk.Label(cuerpo_leyenda, text=", ".join(subterraneas), font=F_MINI, fg=TEXTO, bg=BLANCO, anchor="w", justify="left", wraplength=210).pack(fill="x")
@@ -403,7 +380,7 @@ def encuadrar(ids=None, margen=40):
 
 def rueda(e):
     """Rueda del ratón: hace scroll en el itinerario o zoom en el mapa."""
-    arriba = e.num == 4 or getattr(e, "delta", 0) > 0      # Linux usa num, Windows usa delta
+    arriba = e.num == 4 or getattr(e, "delta", 0) > 0
     widget = ventana.winfo_containing(e.x_root, e.y_root)  # qué hay debajo del ratón
     if widget is None:
         return
@@ -412,7 +389,9 @@ def rueda(e):
     elif widget is canvas:
         hacer_zoom(1 if arriba else -1, e.x_root - canvas.winfo_rootx(), e.y_root - canvas.winfo_rooty())
 
-# TARJETA (ACCIONES):
+# =====================================================================
+# 6. TARJETA (ACCIONES de los usuarios)
+# =====================================================================
 def texto_ayuda(): # frase de ayuda cuando todavía no hay ruta
     if not combo_origen.get():
         return "Toca una estación del mapa para elegir el origen, o usa la búsqueda."
@@ -442,7 +421,7 @@ def elegir_desde_mapa(nombre): # se ha tocado una estación en el mapa
         soltar_seleccion()
         quitar_ruta()
         dibujar_mapa()
-    elif nombre != origen:             # 2º toque = destino
+    elif nombre != origen:             # 2º toque = destino, y se calcula la ruta
         combo_destino.set(nombre)
         calcular()
 
@@ -466,7 +445,7 @@ def calcular(event=None): # botón "Calcular ruta" (o tecla Intro)
         messagebox.showwarning("Aviso", "Origen y destino son la misma estación")
         return
     
-    res = calcular_ruta(origen, destino, criterio.get())    # aquí se llama al algoritmo
+    res = calcular_ruta(origen, destino, criterio.get())    # llama al A*
     if not res:
         messagebox.showwarning("Aviso", "No se ha encontrado ninguna ruta")
         return
@@ -477,7 +456,7 @@ def calcular(event=None): # botón "Calcular ruta" (o tecla Intro)
     actualizar_resumen()
     encuadrar(res["camino_nodos"], margen=70)   # acerca el mapa a la ruta
 
-def intercambiar(): # botón ⇅: cambia origen por destino
+def intercambiar(): # botón de intercambio: cambiar origen por destino
     o, d = combo_origen.get(), combo_destino.get()
     combo_origen.set(d)
     combo_destino.set(o)
@@ -537,7 +516,11 @@ def alternar_tramo(indice): # despliega o pliega un tramo del itinerario
     construir_resultados(ruta_actual)
     ventana.after_idle(lambda: canvas_res.yview_moveto(posicion))
 
-# ESQUINAS REDONDEADAS (como Tkinter no las tiene, se dibuja a manos):
+# =====================================================================
+#  7. ESQUINAS REDONDEADAS, Tkinter no tiene esquinas redondeadas, así que se dibujan aquí: cada
+#  caja es un "lienzo" que pinta un rectángulo redondeado de fondo y lleva dentro su contenido 
+#  (textos, botones...). Pensamos que las esquinas redondas quedan más bonito que la normal.
+# =====================================================================
 def rect_redondo(c, x1, y1, x2, y2, r, **opciones):
     """Rectángulo con esquinas redondeadas (polígono suavizado)."""
     r = min(r, (x2 - x1) / 2, (y2 - y1) / 2)
@@ -597,7 +580,9 @@ def dibujar_paneles():
         w, h = panel.winfo_width() + 2 * INSET, panel.winfo_height() + 2 * INSET
         rect_redondo(canvas, x, y, x + w, y + h, RADIO_TARJETA, fill=BLANCO, outline=BORDE, tags=("fijo", "panel"))     # tarjeta blanca con borde fino
 
-# TARJETA (RESULTADOS):
+# =====================================================================
+#  8. TARJETA (RESULTADOS)
+# ====================================================================
 def vaciar_resultados(): # borra todo lo de la zona de resultados
     for w in contenido_res.winfo_children():
         w.destroy()
@@ -660,7 +645,7 @@ def crear_tramo(indice, tramo, tiempos): # bloque de un tramo, al pulsarlo se de
     caja = tk.Frame(bloque.dentro, bg=FONDO_TRAMO, padx=8)
     caja.pack(side="left", fill="x", expand=True)
 
-    # "Origen → Fin" y la flechita
+    # "Origen --> Fin" y la flechita
     fila = tk.Frame(caja, bg=FONDO_TRAMO)
     fila.pack(fill="x")
     tk.Label(fila, text=f"{nombres[0]} → {nombres[-1]}", font=F_NEGRITA, fg=TEXTO,
@@ -746,7 +731,7 @@ def construir_resultados(res): # rellena la zona de resultados con la ruta calcu
         tk.Label(dato.dentro, text=valor, font=F_DATO, fg=AZUL, bg=FONDO_DATO, anchor="w").pack(fill="x")
         tk.Label(dato.dentro, text=texto, font=F_MINI, fg=GRIS, bg=FONDO_DATO, anchor="w").pack(fill="x")
 
-    # resumen en "chapitas" de línea:  L1 · 3 paradas  ›  L2 · 1 parada
+    # resumen de línea, por ejemplo: L1 - 3 paradas > L2 - 1 parada
     chapas = tk.Frame(contenido_res, bg=BLANCO)
     chapas.pack(anchor="w", pady=(10, 2))
     lineas = [t for t in tramos if t["tipo"] == "linea"]
@@ -767,7 +752,7 @@ def construir_resultados(res): # rellena la zona de resultados con la ruta calcu
         else:
             crear_tramo(indice, tramo, tiempos[indice])
 
-    # nota sobre estaciones subterráneas (útil sobre todo en modo accesible)
+    # nota sobre estaciones subterráneas
     subterraneas = []
     for t in lineas:
         for i in t["nodos"]:
@@ -824,8 +809,9 @@ def dibujar_guia(e):
     guia.create_oval(2, y1 - 5, 12, y1 + 5, fill=GRIS_CAJA, outline=AZUL, width=2)
     guia.create_oval(2, y2 - 5, 12, y2 + 5, fill=AZUL, outline=AZUL)
 
-# VENTANA (aquí se crean todos los elementos):
-
+# =====================================================================
+#  9. VENTANA: aquí se crean todos los elementos en 
+# =====================================================================
 ventana = tk.Tk()
 ventana.title("Metrorrey - Buscador de rutas A*")
 ventana.geometry("1320x740")    # tamaño inicial
