@@ -1,0 +1,703 @@
+{
+  "nodos": {
+    "L1_Talleres": {
+      "nombre": "Talleres",
+      "linea": 1,
+      "lat": 25.7577719,
+      "lon": -100.3693098,
+      "x": 4108,
+      "y": 2692,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_San_Bernabe": {
+      "nombre": "San Bernabé",
+      "linea": 1,
+      "lat": 25.7484101,
+      "lon": -100.3624033,
+      "x": 4518,
+      "y": 3032,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Unidad_Modelo": {
+      "nombre": "Unidad Modelo",
+      "linea": 1,
+      "lat": 25.7420538,
+      "lon": -100.3557094,
+      "x": 4918,
+      "y": 3312,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Aztlan": {
+      "nombre": "Aztlán",
+      "linea": 1,
+      "lat": 25.7324666,
+      "lon": -100.3475511,
+      "x": 5288,
+      "y": 3632,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Penitenciaria": {
+      "nombre": "Penitenciaría",
+      "linea": 1,
+      "lat": 25.7239323,
+      "lon": -100.3429131,
+      "x": 5998,
+      "y": 4082,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Alfonso_Reyes": {
+      "nombre": "Alfonso Reyes",
+      "linea": 1,
+      "lat": 25.716095,
+      "lon": -100.3428986,
+      "x": 5998,
+      "y": 4502,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Mitras": {
+      "nombre": "Mitras",
+      "linea": 1,
+      "lat": 25.7061986,
+      "lon": -100.3428509,
+      "x": 5998,
+      "y": 4932,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Simon_Bolivar": {
+      "nombre": "Simón Bolívar",
+      "linea": 1,
+      "lat": 25.6980945,
+      "lon": -100.3436797,
+      "x": 5998,
+      "y": 5462,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Hospital": {
+      "nombre": "Hospital",
+      "linea": 1,
+      "lat": 25.691281,
+      "lon": -100.3442974,
+      "x": 5998,
+      "y": 5962,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Edison": {
+      "nombre": "Edison",
+      "linea": 1,
+      "lat": 25.6866909,
+      "lon": -100.3343148,
+      "x": 6458,
+      "y": 5992,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Central": {
+      "nombre": "Central",
+      "linea": 1,
+      "lat": 25.6864668,
+      "lon": -100.3258587,
+      "x": 6968,
+      "y": 6022,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Cuahtemoc": {
+      "nombre": "Cuauhtémoc",
+      "linea": 1,
+      "lat": 25.685783,
+      "lon": -100.3175863,
+      "x": 7478,
+      "y": 6092,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Del_Golfo": {
+      "nombre": "Del Golfo",
+      "linea": 1,
+      "lat": 25.6849301,
+      "lon": -100.3069619,
+      "x": 8118,
+      "y": 6242,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Felix_U.Gomez": {
+      "nombre": "Félix U. Gómez",
+      "linea": 1,
+      "lat": 25.6839198,
+      "lon": -100.2971235,
+      "x": 8788,
+      "y": 6392,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Parque_Fundidora": {
+      "nombre": "Parque Fundidora",
+      "linea": 1,
+      "lat": 25.6835832,
+      "lon": -100.2891253,
+      "x": 9409,
+      "y": 6662,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Y_Griega": {
+      "nombre": "Y Griega",
+      "linea": 1,
+      "lat": 25.6831165,
+      "lon": -100.2802158,
+      "x": 10029,
+      "y": 6892,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Eloy_Cavazos": {
+      "nombre": "Eloy Cavazos",
+      "linea": 1,
+      "lat": 25.680623,
+      "lon": -100.2650225,
+      "x": 10689,
+      "y": 6932,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Lerdo_De_Tejeda": {
+      "nombre": "Lerdo de Tejeda",
+      "linea": 1,
+      "lat": 25.6798234,
+      "lon": -100.2533299,
+      "x": 11249,
+      "y": 7002,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L1_Exposicion": {
+      "nombre": "Exposición",
+      "linea": 1,
+      "lat": 25.6793284,
+      "lon": -100.2463607,
+      "x": 11789,
+      "y": 7012,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Sendero": {
+      "nombre": "Sendero",
+      "linea": 2,
+      "lat": 25.7687137,
+      "lon": -100.2933018,
+      "x": 8749,
+      "y": 1712,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Santiago_Tapia": {
+      "nombre": "Santiago Tapia",
+      "linea": 2,
+      "lat": 25.7593224,
+      "lon": -100.2960201,
+      "x": 8699,
+      "y": 2162,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_San_Nicolas": {
+      "nombre": "San Nicolás",
+      "linea": 2,
+      "lat": 25.7532936,
+      "lon": -100.2984071,
+      "x": 8529,
+      "y": 2662,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Anahuac": {
+      "nombre": "Anáhuac",
+      "linea": 2,
+      "lat": 25.7394614,
+      "lon": -100.3033403,
+      "x": 8289,
+      "y": 3352,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Universidad": {
+      "nombre": "Universidad",
+      "linea": 2,
+      "lat": 25.7245977,
+      "lon": -100.3084926,
+      "x": 8078,
+      "y": 3842,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Ninos_Heroes": {
+      "nombre": "Niños Héroes",
+      "linea": 2,
+      "lat": 25.7174726,
+      "lon": -100.3110033,
+      "x": 7888,
+      "y": 4422,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L2_Regina": {
+      "nombre": "Regina",
+      "linea": 2,
+      "lat": 25.707745,
+      "lon": -100.3144183,
+      "x": 7718,
+      "y": 4962,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Gral.Anaya": {
+      "nombre": "General Anaya",
+      "linea": 2,
+      "lat": 25.6971796,
+      "lon": -100.3173519,
+      "x": 7568,
+      "y": 5492,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Cuahtemoc": {
+      "nombre": "Cuauhtémoc",
+      "linea": 2,
+      "lat": 25.685783,
+      "lon": -100.3175863,
+      "x": 7478,
+      "y": 6092,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Alameda": {
+      "nombre": "Alameda",
+      "linea": 2,
+      "lat": 25.6766988,
+      "lon": -100.3187232,
+      "x": 7448,
+      "y": 6642,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Fundadores": {
+      "nombre": "Fundadores",
+      "linea": 2,
+      "lat": 25.6732582,
+      "lon": -100.3194397,
+      "x": 7358,
+      "y": 7122,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Padre_Mier": {
+      "nombre": "Padre Mier",
+      "linea": 2,
+      "lat": 25.6678354,
+      "lon": -100.3158985,
+      "x": 7538,
+      "y": 7522,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L2_Gral.I.Zaragoza": {
+      "nombre": "General I. Zaragoza",
+      "linea": 2,
+      "lat": 25.6677173,
+      "lon": -100.3113825,
+      "x": 7948,
+      "y": 7522,
+      "subterranea": true,
+      "ascensor": true
+    },
+    "L3_Hospital_Metropolitano": {
+      "nombre": "Hospital Metropolitano",
+      "linea": 3,
+      "lat": 25.7139574,
+      "lon": -100.2747051,
+      "x": 10269,
+      "y": 4452,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Los_Angeles": {
+      "nombre": "Los Ángeles",
+      "linea": 3,
+      "lat": 25.7076082,
+      "lon": -100.2847207,
+      "x": 9889,
+      "y": 4742,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Ruiz_Cortines": {
+      "nombre": "Ruiz Cortines",
+      "linea": 3,
+      "lat": 25.7033958,
+      "lon": -100.2895787,
+      "x": 9499,
+      "y": 5042,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Col.Moderna": {
+      "nombre": "Col. Moderna",
+      "linea": 3,
+      "lat": 25.6998869,
+      "lon": -100.2945682,
+      "x": 9019,
+      "y": 5412,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Metalurgicos": {
+      "nombre": "Metalúrgicos",
+      "linea": 3,
+      "lat": 25.6915412,
+      "lon": -100.2968732,
+      "x": 8869,
+      "y": 5862,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Felix_U.Gomez": {
+      "nombre": "Félix U. Gómez",
+      "linea": 3,
+      "lat": 25.6839198,
+      "lon": -100.2971235,
+      "x": 8788,
+      "y": 6392,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Col_Obrera": {
+      "nombre": "Col. Obrera",
+      "linea": 3,
+      "lat": 25.6784325,
+      "lon": -100.2982584,
+      "x": 8589,
+      "y": 6902,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Santa_Lucia": {
+      "nombre": "Santa Lucía",
+      "linea": 3,
+      "lat": 25.6712643,
+      "lon": -100.299277,
+      "x": 8419,
+      "y": 7282,
+      "subterranea": false,
+      "ascensor": true
+    },
+    "L3_Gral.I.Zaragoza": {
+      "nombre": "General I. Zaragoza",
+      "linea": 3,
+      "lat": 25.6677173,
+      "lon": -100.3113825,
+      "x": 7948,
+      "y": 7522,
+      "subterranea": true,
+      "ascensor": true
+    }
+  },
+  "aristas": [
+    {
+      "origen": "L1_Talleres",
+      "destino": "L1_San_Bernabe",
+      "tipo": "normal",
+      "distancia": 1.25,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_San_Bernabe",
+      "destino": "L1_Unidad_Modelo",
+      "tipo": "normal",
+      "distancia": 0.97,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Unidad_Modelo",
+      "destino": "L1_Aztlan",
+      "tipo": "normal",
+      "distancia": 1.34,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_Aztlan",
+      "destino": "L1_Penitenciaria",
+      "tipo": "normal",
+      "distancia": 1.05,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Penitenciaria",
+      "destino": "L1_Alfonso_Reyes",
+      "tipo": "normal",
+      "distancia": 0.87,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Alfonso_Reyes",
+      "destino": "L1_Mitras",
+      "tipo": "normal",
+      "distancia": 1.1,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Mitras",
+      "destino": "L1_Simon_Bolivar",
+      "tipo": "normal",
+      "distancia": 0.9,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Simon_Bolivar",
+      "destino": "L1_Hospital",
+      "tipo": "normal",
+      "distancia": 0.76,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Hospital",
+      "destino": "L1_Edison",
+      "tipo": "normal",
+      "distancia": 1.12,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_Edison",
+      "destino": "L1_Central",
+      "tipo": "normal",
+      "distancia": 0.85,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Central",
+      "destino": "L1_Cuahtemoc",
+      "tipo": "normal",
+      "distancia": 0.83,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Cuahtemoc",
+      "destino": "L1_Del_Golfo",
+      "tipo": "normal",
+      "distancia": 1.07,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Del_Golfo",
+      "destino": "L1_Felix_U.Gomez",
+      "tipo": "normal",
+      "distancia": 0.99,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Felix_U.Gomez",
+      "destino": "L1_Parque_Fundidora",
+      "tipo": "normal",
+      "distancia": 0.8,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Parque_Fundidora",
+      "destino": "L1_Y_Griega",
+      "tipo": "normal",
+      "distancia": 0.89,
+      "tiempo": 3
+    },
+    {
+      "origen": "L1_Y_Griega",
+      "destino": "L1_Eloy_Cavazos",
+      "tipo": "normal",
+      "distancia": 1.54,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_Eloy_Cavazos",
+      "destino": "L1_Lerdo_De_Tejeda",
+      "tipo": "normal",
+      "distancia": 1.17,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_Lerdo_De_Tejeda",
+      "destino": "L1_Exposicion",
+      "tipo": "normal",
+      "distancia": 0.7,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Sendero",
+      "destino": "L2_Santiago_Tapia",
+      "tipo": "normal",
+      "distancia": 1.08,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Santiago_Tapia",
+      "destino": "L2_San_Nicolas",
+      "tipo": "normal",
+      "distancia": 0.71,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_San_Nicolas",
+      "destino": "L2_Anahuac",
+      "tipo": "normal",
+      "distancia": 1.61,
+      "tiempo": 4
+    },
+    {
+      "origen": "L2_Anahuac",
+      "destino": "L2_Universidad",
+      "tipo": "normal",
+      "distancia": 1.73,
+      "tiempo": 4
+    },
+    {
+      "origen": "L2_Universidad",
+      "destino": "L2_Ninos_Heroes",
+      "tipo": "normal",
+      "distancia": 0.83,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Ninos_Heroes",
+      "destino": "L2_Regina",
+      "tipo": "normal",
+      "distancia": 1.13,
+      "tiempo": 4
+    },
+    {
+      "origen": "L2_Regina",
+      "destino": "L2_Gral.Anaya",
+      "tipo": "normal",
+      "distancia": 1.21,
+      "tiempo": 4
+    },
+    {
+      "origen": "L2_Gral.Anaya",
+      "destino": "L2_Cuahtemoc",
+      "tipo": "normal",
+      "distancia": 1.27,
+      "tiempo": 4
+    },
+    {
+      "origen": "L2_Cuahtemoc",
+      "destino": "L2_Alameda",
+      "tipo": "normal",
+      "distancia": 1.01,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Alameda",
+      "destino": "L2_Fundadores",
+      "tipo": "normal",
+      "distancia": 0.39,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Fundadores",
+      "destino": "L2_Padre_Mier",
+      "tipo": "normal",
+      "distancia": 0.7,
+      "tiempo": 3
+    },
+    {
+      "origen": "L2_Padre_Mier",
+      "destino": "L2_Gral.I.Zaragoza",
+      "tipo": "normal",
+      "distancia": 0.45,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Hospital_Metropolitano",
+      "destino": "L3_Los_Angeles",
+      "tipo": "normal",
+      "distancia": 1.22,
+      "tiempo": 4
+    },
+    {
+      "origen": "L3_Los_Angeles",
+      "destino": "L3_Ruiz_Cortines",
+      "tipo": "normal",
+      "distancia": 0.67,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Ruiz_Cortines",
+      "destino": "L3_Col.Moderna",
+      "tipo": "normal",
+      "distancia": 0.63,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Col.Moderna",
+      "destino": "L3_Metalurgicos",
+      "tipo": "normal",
+      "distancia": 0.95,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Metalurgicos",
+      "destino": "L3_Felix_U.Gomez",
+      "tipo": "normal",
+      "distancia": 0.85,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Felix_U.Gomez",
+      "destino": "L3_Col_Obrera",
+      "tipo": "normal",
+      "distancia": 0.62,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Col_Obrera",
+      "destino": "L3_Santa_Lucia",
+      "tipo": "normal",
+      "distancia": 0.8,
+      "tiempo": 3
+    },
+    {
+      "origen": "L3_Santa_Lucia",
+      "destino": "L3_Gral.I.Zaragoza",
+      "tipo": "normal",
+      "distancia": 1.27,
+      "tiempo": 4
+    },
+    {
+      "origen": "L1_Cuahtemoc",
+      "destino": "L2_Cuahtemoc",
+      "tipo": "trasbordo",
+      "distancia": 0.0,
+      "tiempo": 6
+    },
+    {
+      "origen": "L2_Gral.I.Zaragoza",
+      "destino": "L3_Gral.I.Zaragoza",
+      "tipo": "trasbordo",
+      "distancia": 0.0,
+      "tiempo": 6
+    },
+    {
+      "origen": "L1_Felix_U.Gomez",
+      "destino": "L3_Felix_U.Gomez",
+      "tipo": "trasbordo",
+      "distancia": 0.0,
+      "tiempo": 6
+    }
+  ]
+}
